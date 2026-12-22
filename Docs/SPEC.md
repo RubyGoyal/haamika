@@ -7,23 +7,21 @@ Haamika is an elderly care and medication management platform where **the elder 
 
 ---
 
-## 1. Problem statement (verbatim from the challenge)
+## 1. Problem
 
-> **Elderly Care & Medication Management Platform**
->
-> Develop a smart, interconnected healthcare management platform designed to help elderly individuals manage their daily medications, medical appointments, and healthcare routines while keeping their family members and caretakers informed.
->
-> The platform should provide a shared ecosystem where elderly individuals, caretakers, and family members can access and manage an elderly person's healthcare profile through secure, passcode-based access. Authorized members should be able to view, add, edit, and manage medication schedules, track adherence, and monitor upcoming doctor appointments.
->
-> The system should proactively send email reminders for missed medications, upcoming doses, and medical appointments, ensuring that important healthcare routines are never overlooked.
->
-> The challenge is to go beyond a basic reminder application. Think creatively and develop innovative ways to make elderly care smarter, more accessible, reliable, and collaborative, while ensuring that elderly individuals remain at the centre of their own healthcare decisions.
+Older people often manage several medicines, doctor visits and daily health routines at once, while their children live in another city or country and a caretaker covers the day. Three things go wrong:
+
+- **The elder loses control.** Family members change medicines or schedules, and the elder finds out later.
+- **The tools don't fit.** Small text, English-only screens and typing shut out the person the app is for.
+- **Nobody has the full picture.** Missed doses, upcoming visits and refills live in separate phone calls and notebooks.
+
+Haamika gives the elder, family and caretaker one shared, passcode-protected place for medicines, appointments and routines. It reminds the right person at the right time, and it keeps every medicine decision with the elder.
 
 ## 2. Requirements traceability (every requirement → feature)
 
 Requirement IDs are used in code comments, test names and the README.
 
-| ID | Requirement (from brief) | Haamika feature |
+| ID | Requirement | Haamika feature |
 |---|---|---|
 | R1 | Manage daily medications: view, add, edit, manage schedules | Medicines tied to the elder's day (Morning / Afternoon / Evening / Night), with dose, pill color + shape, food instructions, days of week, stock count |
 | R2 | Medical appointments; monitor upcoming | Appointments with doctor, specialty, place, time, elder's questions; "Add to Google Calendar" link |
@@ -32,7 +30,7 @@ Requirement IDs are used in code comments, test names and the README.
 | R5 | Secure, passcode-based access; authorized members only | Circle Code + personal numeric PIN per member; hashed PINs, lockout, single-use invite codes, role-based authorization on every request |
 | R6 | Track adherence | Every dose/routine event recorded (taken, taken late, skipped with reason, missed); adherence % by day / medicine / time of day; pattern insights |
 | R7 | Proactive email reminders: missed meds, upcoming doses, appointments | Scheduled reminder engine (Cloud Scheduler → Cloud Run) with escalation: upcoming → missed → family; appointment reminders 24 h and 2 h before; refill-low alerts; in-app Outbox of every email |
-| R8 | Beyond basic: smarter, more accessible, reliable, collaborative | Voice assistant "Haamika" (Hindi + English), one-tap elder screen, SOS, pattern insights, WhatsApp share, installable app, demo mode, Gemini-written explanations and summaries |
+| R8 | More than reminders: accessible, reliable and collaborative | Voice assistant "Haamika" (Hindi + English), one-tap elder screen, SOS, pattern insights, WhatsApp share, installable app, demo mode, Gemini-written explanations and summaries |
 | R9 | Elder at the centre of their own healthcare decisions | **Consent cards**: any medicine add/change/stop by others becomes a proposal the elder approves with one tap; "skip with reason" recorded as the elder's decision; elder can remove any member; full activity log |
 
 ## 3. Personas and what each one sees
@@ -130,7 +128,7 @@ Large SOS button (press-and-hold 2 s, or confirm dialog). Opens an emergency scr
 ### 4.11 Installable app (R8)
 Web app manifest + small service worker that caches the app shell and today's schedule, so the elder opens Haamika from a home-screen icon like any app. "Taken" taps made offline are queued and synced.
 
-### 4.12 Demo mode (judging)
+### 4.12 Demo mode
 `DEMO_MODE=true` seeds a demo circle on startup (if missing):
 - Circle Code `AMMA-4729`; elder **Kamla Devi** ("Amma", Delhi, Hindi), PIN `2580`; family **Rohan** (Toronto timezone), PIN `135790`; caretaker **Sunita**, PIN `246802`.
 - Medicines: Amlodipine 5 mg (BP, morning), Metformin 500 mg (sugar, morning + night, after food), Atorvastatin 10 mg (cholesterol, night), Pantoprazole 40 mg (acidity, morning, before food).
@@ -140,7 +138,7 @@ Web app manifest + small service worker that caches the app shell and today's sc
 - Appointments: Dr. Mehta (Cardiology) in 2 days; Dr. Iyer (Diabetes) in 12 days.
 - Landing page shows "Try the demo as Elder / Family / Caretaker" buttons that **pre-fill** the circle code and PIN and go through the normal sign-in.
 
-### 4.13 Stretch features (after first submission, in priority order)
+### 4.13 Future features (in priority order)
 1. Phone notifications for the elder via **Firebase Cloud Messaging** (web push).
 2. **Gemini medicine explainer** (en + hi), cached on the medicine, labeled "AI explanation — confirm with your doctor or pharmacist."
 3. **Doctor visit brief** (24 h before appointment, emailed to family and shown on the doctor link): adherence per medicine, missed patterns, skip reasons, BP/sugar trend, elder's questions, plus **rule-based medicine safety flags** (duplicate medicines; drugs that need caution in older adults, from a small curated list in `src/server/rules/medicationSafety.ts`) phrased only as "Ask your doctor" items. Nothing is changed automatically.

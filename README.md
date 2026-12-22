@@ -37,9 +37,9 @@ Haamika solves this by balancing **elder agency** with **circle-wide visibility*
 
 ---
 
-## Requirement Traceability (R1–R9)
+## Features and Where They Live
 
-| Req ID | Requirement Description | Implementation Feature | Primary Source Code |
+| ID | Capability | Implementation Feature | Primary Source Code |
 | :--- | :--- | :--- | :--- |
 | **R1** | **Care Circle & Accessible Auth** | Unique circle codes (`AMMA-4729`), role-based access (`elder`, `family_admin`, `family_member`, `caretaker`), scrypt PIN hashing, 5-attempt lockout, high-contrast numeric PinPad. | `src/server/routes/auth.ts`<br>`src/server/routes/circles.ts`<br>`src/web/components/auth/PinPad.tsx` |
 | **R2** | **Medicine Schedule & Dual-Timezones** | Anchor-based daily slots (`breakfast`, `lunch`, `evening`, `dinner`), dynamic adherence windows, overseas family timezone conversion, 1-click Google Calendar appointment links. | `src/server/services/schedule.ts`<br>`src/server/routes/medicines.ts`<br>`src/server/routes/appointments.ts` |
